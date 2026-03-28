@@ -13,7 +13,7 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 # Tools will auto-discover these from the project directory.
 
 # Optional: Link to user home directories for tools that don't auto-discover
-WORKSPACE_DIR="${WORKSPACE_DIR:-.}"
+WORKSPACE_DIR="${WORKSPACE_DIR:-$(pwd)}"
 mkdir -p ~/.copilot ~/.config/opencode ~/.gemini ~/.config/crush
 ln -sf "$WORKSPACE_DIR/.copilot/mcp-config.json" ~/.copilot/mcp-config.json 2>/dev/null || true
 ln -sf "$WORKSPACE_DIR/.opencode/opencode.json" ~/.config/opencode/opencode.json 2>/dev/null || true
